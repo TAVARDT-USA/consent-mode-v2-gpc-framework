@@ -13,6 +13,11 @@
 
 Global Privacy Control (GPC / navigator.globalPrivacyControl), California CCPA/CPRA, Colorado CPA, Connecticut CTDPA, and FTC Act Section 5 alignment: zero-dependency JavaScript runtime + **`npx` CLI Auditor** + **GitHub Action**.
 
+## Local Regulatory Requirements
+
+" + "
+".join(f"* {it}" for it in r['checklist_items']) + "
+
 * **Automatic Global Privacy Control (GPC):** Detects `navigator.globalPrivacyControl === true` on initialization and enforces `denied` for `ad_storage`, `ad_user_data`, `ad_personalization`, and `personalization_storage` (`tavardt_gpc_enforced`), unless explicitly overridden with `{ forceExplicitOverride: true }`.
 
 ***
