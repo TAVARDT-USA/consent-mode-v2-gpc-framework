@@ -134,6 +134,30 @@ npm test
 
 ***
 
+## 5. Frequently Asked Questions (US Legal & Technical FAQ)
+
+### 1. How does the runtime handle Global Privacy Control (GPC) under CCPA/CPRA, CPA, and CTDPA?
+
+On `init()`, it checks `navigator.globalPrivacyControl === true`. When active, it overrides any stored marketing preference, sets `ad_storage`, `ad_user_data`, `ad_personalization`, and `personalization_storage` to `denied`, and logs `tavardt_gpc_enforced` to the `dataLayer`.
+
+### 2. What happens if `tavardtUpdateConsent({ marketing: true })` is called while GPC is enabled?
+
+By default, `updateConsent()` still honors the browser GPC signal and keeps marketing signals `denied`. Only an explicit user opt-in flow passing `{ forceExplicitOverride: true }` can override GPC.
+
+### 3. Does this replace the "Your Privacy Choices" / "Do Not Sell or Share" link?
+
+No. State laws like CCPA/CPRA still require an accessible opt-out link in your footer/banner; wiring that link to `window.tavardtResetConsent()` immediately stops ad-sharing signals.
+
+### 4. How are third-party ad pixels prevented from firing when GPC or opt-out is active?
+
+Wrap Meta, TikTok, or LinkedIn scripts with `type="text/plain" data-tavardt-consent="marketing"` so they never execute unless marketing consent is explicitly granted and not blocked by GPC.
+
+### 5. How can US teams audit production pages in CI/CD?
+
+Run `npx @tavardt-usa/consent-mode-v2-framework https://your-site.com --strict` or use the GitHub Action to detect misordered GTM tags, missing v2 signals, or unblocked pixels.
+
+***
+
 ## Useful Links
 
 * **Free Web Validator (Browser):** https://tools.tavardt.com/consent-mode-v2-checker/
