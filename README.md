@@ -11,7 +11,7 @@
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Global Privacy Control (GPC / navigator.globalPrivacyControl), California CCPA/CPRA, Colorado CPA, Connecticut CTDPA, and FTC Act Section 5 alignment — zero-dependency JavaScript runtime + **`npx` CLI Auditor** + **GitHub Action**.
+Global Privacy Control (GPC / navigator.globalPrivacyControl), California CCPA/CPRA, Colorado CPA, Connecticut CTDPA, and FTC Act Section 5 alignment: zero-dependency JavaScript runtime + **`npx` CLI Auditor** + **GitHub Action**.
 
 * **Automatic Global Privacy Control (GPC):** Detects `navigator.globalPrivacyControl === true` on initialization and enforces `denied` for `ad_storage`, `ad_user_data`, `ad_personalization`, and `personalization_storage` (`tavardt_gpc_enforced`), unless explicitly overridden with `{ forceExplicitOverride: true }`.
 
@@ -29,7 +29,7 @@ npx @tavardt-usa/consent-mode-v2-framework https://ag.tavardt.com/
 
 ```text
 ==============================================================
-  TAVARDT United States — Consent Mode v2 & GPC & CCPA/CPRA Auditor
+  TAVARDT: Consent Mode v2 & GPC & CCPA/CPRA Auditor
 ==============================================================
   Target:  https://ag.tavardt.com/
   Score:   [####################] 100/100 (Grade A+)

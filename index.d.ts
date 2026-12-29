@@ -7,7 +7,6 @@ export interface ConsentPreferences {
 export interface ConsentUpdateOptions {
   persist?: boolean;
   ttlDays?: number;
-  /** Explicitly override a browser Global Privacy Control signal after affirmative user opt-in. */
   forceExplicitOverride?: boolean;
 }
 

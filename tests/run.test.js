@@ -49,7 +49,6 @@ test('White-box: activateDeferredScripts enforces multi-category authorization a
   };
   delete require.cache[require.resolve('../consent-mode-v2')];
   const api = require('../consent-mode-v2');
-  // Only marketing granted -> multi-category "marketing, analytics" must stay blocked!
   const count = api.activateDeferredScripts({ marketing: true, analytics: false });
   assert.equal(count, 1);
   assert.equal(replaced, 1);
@@ -205,11 +204,9 @@ test('GPC signal overrides marketing consent on init and updateConsent unless ex
   assert.equal(gpcEvent.consent_signals.ad_storage, 'denied');
   assert.equal(gpcEvent.consent_signals.analytics_storage, 'granted');
 
-  // Even calling updateConsent({ marketing: true }) without explicit override respects GPC
   const blocked = api.updateConsent({ marketing: true, analytics: true }, { persist: false });
   assert.equal(blocked.ad_storage, 'denied');
 
-  // Explicit opt-in override works when user affirmatively overrides GPC
   const allowed = api.updateConsent({ marketing: true, analytics: true }, { persist: false, forceExplicitOverride: true });
   assert.equal(allowed.ad_storage, 'granted');
   global.window = prevWin;

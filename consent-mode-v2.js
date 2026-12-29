@@ -1,9 +1,3 @@
-/**
- * Consent Mode v2 & GPC & CCPA/CPRA Framework | TAVARDT United States
- * Technical Standard: Global Privacy Control (GPC / navigator.globalPrivacyControl), California CCPA/CPRA, Colorado CPA, Connecticut CTDPA, and FTC Act Section 5 alignment
- * Engineered by TAVARDT (https://ag.tavardt.com/)
- */
-
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     module.exports = factory(root);

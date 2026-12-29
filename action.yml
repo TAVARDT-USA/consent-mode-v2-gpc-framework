@@ -1,6 +1,6 @@
-name: 'TAVARDT United States — Consent Mode v2 & GPC & CCPA/CPRA Auditor'
+name: 'TAVARDT: Consent Mode v2 & GPC & CCPA/CPRA Auditor'
 description: 'Audits URLs or HTML files for Google Consent Mode v2, pre-consent pixel blocking, and GPC & CCPA/CPRA compliance.'
-author: 'TAVARDT United States'
+author: 'TAVARDT'
 branding:
   icon: 'shield'
   color: 'blue'
